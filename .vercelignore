@@ -1,0 +1,6 @@
+src/server.ts
+dist/
+postman/
+scripts/
+.env
+*.log
