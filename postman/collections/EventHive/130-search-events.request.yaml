@@ -1,0 +1,21 @@
+$kind: http-request
+name: '13 search events'
+method: GET
+url: '{{base_url}}/api/v1/events?search=TypeScript'
+order: 1300
+queryParams:
+  - key: search
+    value: TypeScript
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 case-insensitive partial match', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.data).to.be.an('array');
+        body.data.forEach(function (event) {
+          const text = (event.title + ' ' + event.description).toLowerCase();
+          pm.expect(text).to.include('typescript');
+        });
+      });

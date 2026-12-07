@@ -1,0 +1,29 @@
+$kind: http-request
+name: '20 book tickets'
+method: POST
+url: '{{base_url}}/api/v1/bookings'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "event_id": "{{event_id}}",
+      "tickets_booked": 2
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 with correct total price', function () {
+        pm.response.to.have.status(201);
+        const body = pm.response.json();
+        pm.expect(body.message).to.equal('Tickets booked successfully');
+        pm.expect(body.data.status).to.equal('confirmed');
+        pm.expect(body.data.total_price).to.equal('3000.00');
+        pm.collectionVariables.set('booking_id', body.data.id);
+      });

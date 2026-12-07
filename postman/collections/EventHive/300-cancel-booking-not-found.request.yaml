@@ -1,0 +1,15 @@
+$kind: http-request
+name: '30 cancel booking not found'
+method: PATCH
+url: '{{base_url}}/api/v1/bookings/999999/cancel'
+order: 3000
+headers:
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('404 booking not found', function () {
+        pm.response.to.have.status(404);
+      });

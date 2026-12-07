@@ -1,0 +1,30 @@
+$kind: http-request
+name: '10 create event wrong role'
+method: POST
+url: '{{base_url}}/api/v1/events'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "Attendee event",
+      "description": "Should be rejected",
+      "category": "tech",
+      "date": "{{event_date}}",
+      "location": "Dhaka",
+      "total_seats": 10,
+      "price": 100
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('403 for attendee', function () {
+        pm.response.to.have.status(403);
+        pm.expect(pm.response.json().success).to.equal(false);
+      });

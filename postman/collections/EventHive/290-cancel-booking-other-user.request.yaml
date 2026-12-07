@@ -1,0 +1,15 @@
+$kind: http-request
+name: '29 cancel another users booking'
+method: PATCH
+url: '{{base_url}}/api/v1/bookings/{{booking_id}}/cancel'
+order: 2900
+headers:
+  - key: Authorization
+    value: 'Bearer {{organizer_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('403 not the booking owner', function () {
+        pm.response.to.have.status(403);
+      });

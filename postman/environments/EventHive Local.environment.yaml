@@ -1,0 +1,32 @@
+name: EventHive Local
+values:
+  - key: base_url
+    value: 'http://localhost:5000'
+    enabled: true
+    type: default
+    description: Local backend base URL
+  - key: organizer_email
+    value: 'organizer@test.eventhive.local'
+    enabled: true
+    type: default
+    description: Organizer test email
+  - key: attendee_email
+    value: 'attendee@test.eventhive.local'
+    enabled: true
+    type: default
+    description: Attendee test email
+  - key: organizer_password
+    value: 'securePassword123'
+    enabled: true
+    type: default
+    description: Shared test password
+  - key: attendee_password
+    value: 'securePassword123'
+    enabled: true
+    type: default
+    description: Shared test password
+  - key: event_date
+    value: '2026-12-10T10:00:00.000Z'
+    enabled: true
+    type: default
+    description: Future event date for booking tests

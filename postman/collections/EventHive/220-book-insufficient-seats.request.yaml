@@ -1,0 +1,25 @@
+$kind: http-request
+name: '22 insufficient seats'
+method: POST
+url: '{{base_url}}/api/v1/bookings'
+order: 2200
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "event_id": "{{event_id}}",
+      "tickets_booked": 9999
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('400 insufficient seats', function () {
+        pm.response.to.have.status(400);
+        pm.expect(pm.response.json().message).to.equal('Insufficient seats available');
+      });

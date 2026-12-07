@@ -1,0 +1,26 @@
+$kind: http-request
+name: '02 signup attendee'
+method: POST
+url: '{{base_url}}/api/v1/auth/signup'
+order: 200
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "John Doe",
+      "email": "{{attendee_email}}",
+      "password": "{{attendee_password}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 with default attendee role', function () {
+        pm.response.to.have.status(201);
+        const body = pm.response.json();
+        pm.expect(body.data.role).to.equal('attendee');
+        pm.expect(body.data).not.to.have.property('password');
+      });

@@ -1,0 +1,24 @@
+$kind: http-request
+name: '07 login invalid password'
+method: POST
+url: '{{base_url}}/api/v1/auth/login'
+order: 700
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{attendee_email}}",
+      "password": "wrongPassword123"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('401 same generic message', function () {
+        pm.response.to.have.status(401);
+        const body = pm.response.json();
+        pm.expect(body.message).to.equal('Invalid email or password');
+      });

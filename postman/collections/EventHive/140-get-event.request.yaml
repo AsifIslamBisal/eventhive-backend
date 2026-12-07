@@ -1,0 +1,15 @@
+$kind: http-request
+name: '14 get event detail'
+method: GET
+url: '{{base_url}}/api/v1/events/{{event_id}}'
+order: 1400
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 with safe organizer object', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.message).to.equal('Event retrieved successfully');
+        pm.expect(Object.keys(body.data.organizer).sort()).to.eql(['email', 'id', 'name']);
+      });

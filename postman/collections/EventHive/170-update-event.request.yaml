@@ -1,0 +1,28 @@
+$kind: http-request
+name: '17 update event'
+method: PATCH
+url: '{{base_url}}/api/v1/events/{{event_id}}'
+order: 1700
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{organizer_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "TypeScript Masterclass",
+      "total_seats": 60
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 with recalculated seats', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.data.title).to.equal('TypeScript Masterclass');
+        pm.expect(body.data.total_seats).to.equal(60);
+        pm.expect(body.data.available_seats).to.equal(60);
+      });

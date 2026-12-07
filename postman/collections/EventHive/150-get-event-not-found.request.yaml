@@ -1,0 +1,12 @@
+$kind: http-request
+name: '15 get event not found'
+method: GET
+url: '{{base_url}}/api/v1/events/999999'
+order: 1500
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('404 event not found', function () {
+        pm.response.to.have.status(404);
+      });

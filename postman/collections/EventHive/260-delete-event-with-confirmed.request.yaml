@@ -1,0 +1,16 @@
+$kind: http-request
+name: '26 delete event with confirmed booking'
+method: DELETE
+url: '{{base_url}}/api/v1/events/{{event_id}}'
+order: 2600
+headers:
+  - key: Authorization
+    value: 'Bearer {{organizer_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('400 confirmed booking blocks delete', function () {
+        pm.response.to.have.status(400);
+        pm.expect(pm.response.json().message).to.equal('Event has confirmed bookings');
+      });

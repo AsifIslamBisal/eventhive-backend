@@ -1,0 +1,18 @@
+$kind: http-request
+name: '31 delete event success'
+method: DELETE
+url: '{{base_url}}/api/v1/events/{{event_id}}'
+order: 3100
+headers:
+  - key: Authorization
+    value: 'Bearer {{organizer_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 with null data', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.message).to.equal('Event deleted successfully');
+        pm.expect(body.data).to.equal(null);
+      });

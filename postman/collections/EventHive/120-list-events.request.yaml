@@ -1,0 +1,15 @@
+$kind: http-request
+name: '12 list events'
+method: GET
+url: '{{base_url}}/api/v1/events'
+order: 1200
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 array response', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.success).to.equal(true);
+        pm.expect(body.data).to.be.an('array');
+      });

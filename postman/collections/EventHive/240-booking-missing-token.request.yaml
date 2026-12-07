@@ -1,0 +1,22 @@
+$kind: http-request
+name: '24 booking missing token'
+method: POST
+url: '{{base_url}}/api/v1/bookings'
+order: 2400
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "event_id": "{{event_id}}",
+      "tickets_booked": 1
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('401 missing token', function () {
+        pm.response.to.have.status(401);
+      });

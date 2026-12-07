@@ -1,0 +1,16 @@
+$kind: http-request
+name: '28 cancel booking again'
+method: PATCH
+url: '{{base_url}}/api/v1/bookings/{{booking_id}}/cancel'
+order: 2800
+headers:
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('409 already cancelled', function () {
+        pm.response.to.have.status(409);
+        pm.expect(pm.response.json().message).to.equal('Booking already cancelled');
+      });

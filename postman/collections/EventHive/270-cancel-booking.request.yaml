@@ -1,0 +1,18 @@
+$kind: http-request
+name: '27 cancel booking'
+method: PATCH
+url: '{{base_url}}/api/v1/bookings/{{booking_id}}/cancel'
+order: 2700
+headers:
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 cancelled', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.message).to.equal('Booking cancelled successfully');
+        pm.expect(body.data.status).to.equal('cancelled');
+      });

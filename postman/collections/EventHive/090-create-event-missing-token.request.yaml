@@ -1,0 +1,28 @@
+$kind: http-request
+name: '09 create event missing token'
+method: POST
+url: '{{base_url}}/api/v1/events'
+order: 900
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "No token event",
+      "description": "Should be rejected",
+      "category": "tech",
+      "date": "{{event_date}}",
+      "location": "Dhaka",
+      "total_seats": 10,
+      "price": 100
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('401 missing token', function () {
+        pm.response.to.have.status(401);
+        pm.expect(pm.response.json().success).to.equal(false);
+      });

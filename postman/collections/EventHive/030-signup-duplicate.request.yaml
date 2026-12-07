@@ -1,0 +1,27 @@
+$kind: http-request
+name: '03 duplicate email'
+method: POST
+url: '{{base_url}}/api/v1/auth/signup'
+order: 300
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Duplicate Sarah",
+      "email": "{{organizer_email}}",
+      "password": "{{organizer_password}}",
+      "role": "organizer"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('409 duplicate email', function () {
+        pm.response.to.have.status(409);
+        const body = pm.response.json();
+        pm.expect(body.success).to.equal(false);
+        pm.expect(body.message).to.equal('Email already registered');
+      });

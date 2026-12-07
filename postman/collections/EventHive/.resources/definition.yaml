@@ -1,0 +1,19 @@
+$kind: collection
+name: EventHive API
+description: '10 required APIs plus negative and business-rule checks'
+variables:
+  - key: base_url
+    value: 'http://localhost:5000'
+    description: Local backend base URL
+  - key: organizer_token
+    value: ''
+    description: Set by login organizer request
+  - key: attendee_token
+    value: ''
+    description: Set by login attendee request
+  - key: event_id
+    value: ''
+    description: Set by create event request
+  - key: booking_id
+    value: ''
+    description: Set by book tickets request

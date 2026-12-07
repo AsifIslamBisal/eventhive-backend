@@ -1,0 +1,27 @@
+$kind: http-request
+name: '05 login organizer'
+method: POST
+url: '{{base_url}}/api/v1/auth/login'
+order: 500
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{organizer_email}}",
+      "password": "{{organizer_password}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 and token saved', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.message).to.equal('Login successful');
+        pm.expect(body.data.token).to.be.a('string');
+        pm.expect(body.data.user).not.to.have.property('password');
+        pm.collectionVariables.set('organizer_token', body.data.token);
+      });

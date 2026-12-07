@@ -1,0 +1,15 @@
+$kind: http-request
+name: '27b seats restored after cancel'
+method: GET
+url: '{{base_url}}/api/v1/events/{{event_id}}'
+order: 2750
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 seats restored', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.data.total_seats).to.equal(60);
+        pm.expect(body.data.available_seats).to.equal(60);
+      });

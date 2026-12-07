@@ -1,0 +1,15 @@
+$kind: http-request
+name: '24b raw authorization header'
+method: GET
+url: '{{base_url}}/api/v1/bookings'
+order: 2450
+headers:
+  - key: Authorization
+    value: '{{attendee_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 without Bearer prefix', function () {
+        pm.response.to.have.status(200);
+      });

@@ -1,0 +1,20 @@
+$kind: http-request
+name: '25 list my bookings'
+method: GET
+url: '{{base_url}}/api/v1/bookings'
+order: 2500
+headers:
+  - key: Authorization
+    value: 'Bearer {{attendee_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 with nested event', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.data).to.be.an('array');
+        if (body.data.length > 0) {
+          pm.expect(Object.keys(body.data[0].event).sort()).to.eql(['date', 'id', 'location', 'title']);
+        }
+      });
