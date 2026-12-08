@@ -5,7 +5,7 @@ EventHive is a REST API for an event and ticket booking platform. I built this p
 ## Submission
 
 - Google Drive link: https://drive.google.com/drive/folders/1cJEwyQ1ZpkQ3TSzhdSBsa6koIUkZmK07?usp=sharing
-- Live URL: `https://YOUR-RAILWAY-APP.up.railway.app`
+- Live URL: `[https://YOUR-RAILWAY-APP.up.railway.app](https://eventhive-backend.up.railway.app/health)`
 - GitHub repo: https://github.com/AsifIslamBisal/eventhive-backend
 
 ## Tech Stack
