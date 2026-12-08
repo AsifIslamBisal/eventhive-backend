@@ -7,7 +7,6 @@ EventHive is a REST API for an event and ticket booking platform. I built this p
 - Google Drive link: https://drive.google.com/drive/folders/1cJEwyQ1ZpkQ3TSzhdSBsa6koIUkZmK07?usp=sharing
 - Live URL: `https://YOUR-RAILWAY-APP.up.railway.app`
 - GitHub repo: https://github.com/AsifIslamBisal/eventhive-backend
-- Video: `ADD_YOUR_VIDEO_LINK_HERE`
 
 ## Tech Stack
 
@@ -501,12 +500,6 @@ npm run migrate
 9. Generate a public domain in Railway and test:
 
 ```text
-https://YOUR-RAILWAY-APP.up.railway.app/health
+https://eventhive-backend.up.railway.app/health
 ```
 
-## Notes
-
-- `express.json()` is used for request parsing.
-- SQL queries use parameterized `pg` queries.
-- Booking and cancellation use database transactions with row locks.
-- Passwords and secrets are never returned in API responses.
