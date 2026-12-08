@@ -5,7 +5,7 @@ EventHive is a REST API for an event and ticket booking platform. I built this p
 ## Submission
 
 - Google Drive link: https://drive.google.com/drive/folders/1cJEwyQ1ZpkQ3TSzhdSBsa6koIUkZmK07?usp=sharing
-- Live URL: `https://YOUR-VERCEL-APP.vercel.app`
+- Live URL: `https://YOUR-RAILWAY-APP.up.railway.app`
 - GitHub repo: https://github.com/AsifIslamBisal/eventhive-backend
 - Video: `ADD_YOUR_VIDEO_LINK_HERE`
 
@@ -452,27 +452,56 @@ Concurrency check script:
 node scripts/concurrent-booking.mjs
 ```
 
-## Deployment (Vercel)
+## Deployment (Railway)
 
-This project is prepared for Vercel Express zero-config deployment.
+This project is prepared for Railway deployment.
 
 1. Push the repository to GitHub.
-2. Import the repo in Vercel.
-3. Add environment variables:
-   - `DATABASE_URL`
-   - `JWT_SECRET`
-   - `JWT_EXPIRES_IN`
+2. In Railway, create a new project and deploy from the GitHub repo.
+3. Set **Root Directory** to `/`.
+4. Set **Build Command** to:
+
+```bash
+npm install --include=dev && npm run build
+```
+
+5. Set **Start Command** to:
+
+```bash
+npm start
+```
+
+6. Set **Healthcheck Path** to:
+
+```text
+/health
+```
+
+7. Add environment variables:
+   - `DATABASE_URL` — Neon pooled connection string
+   - `JWT_SECRET` — long random secret
+   - `JWT_EXPIRES_IN=7d`
    - `DB_POOL_MAX=5`
-4. Run migration against the production database:
+   - `NODE_ENV=production`
+
+Do not set `PORT`; Railway provides it automatically.
+
+8. Migration runs through the pre-deploy command in `railway.json`:
+
+```bash
+node dist/config/migrate.js
+```
+
+You can also run it locally before deploying:
 
 ```bash
 npm run migrate
 ```
 
-5. Deploy and test:
+9. Generate a public domain in Railway and test:
 
 ```text
-https://YOUR-VERCEL-APP.vercel.app/health
+https://YOUR-RAILWAY-APP.up.railway.app/health
 ```
 
 ## Notes
